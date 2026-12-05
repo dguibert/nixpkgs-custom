@@ -51,15 +51,15 @@ final: prev: {
   #}); # CacheTest.future: malloc(): unaligned tcache chunk detected
   pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
     (python-final: python-prev: {
-      datalad = upgradeOverride python-prev.datalad (finalAttrs: {
-        version = "1.6.2";
-        src = prev.fetchFromGitHub {
-          owner = "datalad";
-          repo = "datalad";
-          tag = finalAttrs.version;
-          hash = "sha256-uz1jTl90xFleQwZ4gFzOGsTXvxZSRMyGd0lIvFiBIMY="; # jupiter-fscratch
-        };
-      });
+      #datalad = upgradeOverride python-prev.datalad (finalAttrs: {
+      #  version = "1.6.2";
+      #  src = prev.fetchFromGitHub {
+      #    owner = "datalad";
+      #    repo = "datalad";
+      #    tag = finalAttrs.version;
+      #    hash = "sha256-uz1jTl90xFleQwZ4gFzOGsTXvxZSRMyGd0lIvFiBIMY="; # jupiter-fscratch
+      #  };
+      #});
       psutil = python-prev.psutil.overrideAttrs (o: {
         disabledTests = o.disabledTests ++ [
           "test_heap_info"
